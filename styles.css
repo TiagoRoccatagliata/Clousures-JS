@@ -667,3 +667,104 @@ body {
   .ram-cuerpo { padding: 16px; }
   .memoria { gap: 14px; }
 }
+
+body.modo-short { overflow: hidden; }
+
+body.modo-short .container {
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 14px 96px; /* reserva para la narración */
+  min-height: 100vh;
+}
+
+body.modo-short .codigo { width: 100%; }
+
+body.modo-short .ventana-cuerpo {
+  min-height: 0;
+  padding: 10px 0;
+}
+
+body.modo-short .linea { padding: 0 10px 0 0; }
+body.modo-short .linea::before { width: 30px; padding-right: 10px; font-size: 0.68rem; }
+body.modo-short .linea code { font-size: 0.76rem; }
+
+body.modo-short .consola { min-height: 64px; padding: 8px 14px; }
+body.modo-short .log { font-size: 0.8rem; }
+
+body.modo-short .ram-cuerpo { padding: 12px; }
+body.modo-short .memoria { gap: 10px; }
+body.modo-short .caja { padding: 10px 12px; }
+body.modo-short .binding { font-size: 0.8rem; padding: 4px 6px; gap: 8px; }
+body.modo-short .mochila { font-size: 0.74rem; padding: 4px 10px; }
+body.modo-short .etiqueta { font-size: 0.7rem; }
+body.modo-short .frame { font-size: 0.76rem; padding: 5px 10px; }
+body.modo-short .sesion { padding: 10px 12px; gap: 8px; }
+body.modo-short .cap2-titulo { font-size: 0.9rem; }
+body.modo-short .mochila-var { font-size: 0.78rem; }
+body.modo-short .boton-detener { font-size: 0.74rem; padding: 4px 10px; }
+body.modo-short .cierre { font-size: 1rem; }
+
+/* Narración: ajustá --nar-abajo según plataforma
+   14px  → YouTube Shorts (tolerante)
+   150px → TikTok estricto (arriba de la zona de caption) */
+body.modo-short #narracion {
+  width: 94vw;
+  bottom: var(--nar-abajo, 14px);
+  height: 66px;
+}
+
+body.modo-short .nar {
+  font-size: 0.95rem;
+  padding: 11px 16px;
+  line-height: 1.4;
+}
+
+body.modo-short .panel-tag {
+  font-size: 1.15rem;
+  padding: 10px 18px;
+  letter-spacing: 0.18em;
+}
+
+body.modo-short .hud-teclas { display: none; }
+
+/* Intro / outro / tarjetas en vertical */
+body.modo-short .intro-titulo { font-size: clamp(2.6rem, 16vw, 4.6rem); }
+body.modo-short .intro-sub { font-size: 0.95rem; max-width: 86vw; }
+body.modo-short .tarjeta-inner { padding: 30px 26px; max-width: 88vw; }
+body.modo-short .tarjeta-titulo { font-size: 1.6rem; }
+body.modo-short .tarjeta-texto { font-size: 1rem; }
+body.modo-short .chips { gap: 8px; }
+body.modo-short .chip { font-size: 0.78rem; padding: 7px 13px; }
+body.modo-short .outro-titulo { font-size: clamp(1.5rem, 7.5vw, 2.2rem); max-width: 88vw; }
+body.modo-short .outro-next { font-size: 0.78rem; max-width: 88vw; }
+
+/* Zonas seguras (tecla G): dónde NO poner nada importante */
+#zonas-seguras {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  display: none;
+}
+
+#zonas-seguras .zona {
+  position: absolute;
+  background: repeating-linear-gradient(45deg, rgba(224,108,117,.14) 0 10px, rgba(224,108,117,.05) 10px 20px);
+  border: 1px dashed rgba(224, 108, 117, 0.55);
+}
+
+#zonas-seguras .z-abajo  { left: 0; right: 0; bottom: 0; height: 15%; }  /* caption TikTok / barra YT */
+#zonas-seguras .z-derecha{ right: 0; top: 30%; bottom: 15%; width: 15%; } /* botones like/comentar */
+#zonas-seguras .z-arriba { left: 0; right: 0; top: 0; height: 6%; }       /* hora / notch */
+
+#zonas-seguras .zona-label {
+  position: absolute;
+  bottom: 15%;
+  left: 12px;
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: rgba(224, 108, 117, 0.9);
+  background: rgba(24, 26, 31, 0.8);
+  padding: 3px 8px;
+  border-radius: 6px;
+}

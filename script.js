@@ -412,11 +412,13 @@ function actualizarHUD() {
 
 function desbloquear() {
   bloqueado = false;
+  hud.classList.remove("animado");
 }
 
 function avanzar() {
   if (bloqueado || pasoActual >= pasos.length) return;
   bloqueado = true;
+  hud.classList.add("animado");
 
   let tl = timelines[pasoActual];
   if (!tl) {
@@ -434,6 +436,7 @@ function avanzar() {
 function retroceder() {
   if (bloqueado || pasoActual <= 0) return;
   bloqueado = true;
+  hud.classList.add("animado");
 
   pasoActual--;
   timelines[pasoActual].reverse();
@@ -449,10 +452,20 @@ document.addEventListener("keydown", (e) => {
     retroceder();
   } else if (e.key.toLowerCase() === "h") {
     hud.style.display = hud.style.display === "none" ? "flex" : "none";
+  } else if (e.key.toLowerCase() === "g") {
+    const zs = $("#zonas-seguras");
+    zs.style.display = zs.style.display === "block" ? "none" : "block";
   }
 });
 
 function init() {
+  const params = new URLSearchParams(location.search);
+  if (params.get("modo") === "short") {
+    document.body.classList.add("modo-short");
+    document.documentElement.style.fontSize = "14px";
+    const nar = parseInt(params.get("nar"), 10);
+    if (nar > 0) document.body.style.setProperty("--nar-abajo", nar + "px");
+  }
   document.querySelectorAll(".linea code.language-javascript").forEach((el) => {
     hljs.highlightElement(el);
     charify(el);
@@ -474,13 +487,13 @@ function init() {
 
   actualizarHUD();
 
-  const ir = parseInt(new URLSearchParams(location.search).get("ir"), 10);
+  const ir = parseInt(params.get("ir"), 10);
   if (ir > 0) {
     const hasta = Math.min(ir, pasos.length);
     for (let i = 0; i < hasta; i++) {
       const tl = pasos[i]();
       timelines[i] = tl;
-      tl.progress(1, true); // aplica el estado final sin animar
+      tl.progress(1); // aplica el estado final sin animar
     }
     pasoActual = hasta;
     actualizarHUD();
