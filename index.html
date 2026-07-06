@@ -1,282 +1,409 @@
 <!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Ensayo visual: Closures en JavaScript y por qué la IA los necesita">
-    <meta name="author" content="Tiago Roccatagliata">
-    <title>Closures — Ensayo visual</title>
-    <link rel="icon" type="image/x-icon" href="./favicon.ico">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/atom-one-dark.min.css">
-    <link rel="stylesheet" href="styles.css">
-  </head>
-  <body>
 
-    <div class="intro" id="intro">
-      <div class="intro-eyebrow" data-anim>JAVASCRIPT × IA · EP. 01</div>
-      <h1 class="intro-titulo">
-        <span class="tch">C</span><span class="tch">l</span><span class="tch">o</span><span class="tch">s</span><span class="tch">u</span><span class="tch">r</span><span class="tch">e</span><span class="tch">s</span><span class="tch tch-emoji">🎒</span>
-      </h1>
-      <div class="intro-linea"></div>
-      <div class="intro-sub" data-anim>El fundamento invisible detrás de cada chat con IA</div>
-    </div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ensayo visual: Closures en JavaScript y por qué la IA los necesita">
+  <meta name="author" content="Tiago Roccatagliata">
+  <title>Closures — Ensayo visual</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/styles/atom-one-dark.min.css">
+  <link rel="stylesheet" href="styles.css">
+</head>
 
-    <div id="camara">
+<body>
 
-      <svg id="flechas" xmlns="http://www.w3.org/2000/svg"></svg>
+  <!-- ============ INTRO (paso 1) ============ -->
+  <div class="intro" id="intro">
+    <div class="intro-eyebrow" data-anim>JAVASCRIPT × IA · EP. 01</div>
+    <h1 class="intro-titulo">
+      <span class="tch">C</span><span class="tch">l</span><span class="tch">o</span><span class="tch">s</span><span
+        class="tch">u</span><span class="tch">r</span><span class="tch">e</span><span class="tch">s</span><span
+        class="tch tch-emoji">🎒</span>
+    </h1>
+    <div class="intro-linea"></div>
+    <div class="intro-sub" data-anim>El fundamento invisible detrás de cada chat con IA</div>
+  </div>
 
-      <div class="volador" id="volador-1">contador: 0</div>
-      <div class="volador" id="volador-2">contador: 0</div>
+  <!-- ============ CÁMARA VIRTUAL ============ -->
+  <div id="camara">
 
-      <div class="container">
+    <!-- Capa de flechas (se dibujan por paso, zooman con la cámara) -->
+    <svg id="flechas" xmlns="http://www.w3.org/2000/svg"></svg>
 
-        <section class="codigo">
-          <div class="panel-tag" id="tag-codigo">EL CÓDIGO</div>
+    <!-- Chips voladores: la variable viajando del stack a la mochila -->
+    <div class="volador" id="volador-1">contador: 0</div>
+    <div class="volador" id="volador-2">contador: 0</div>
 
-          <div class="ventana">
-            <div class="ventana-barra">
-              <span class="dot d-rojo"></span>
-              <span class="dot d-amarillo"></span>
-              <span class="dot d-verde"></span>
-              <span class="ventana-titulo valor-swap">
-                <span class="v" id="titulo-1">closures.js</span>
-                <span class="v" id="titulo-2">chat-session.js</span>
-              </span>
-            </div>
+    <div class="container">
 
-            <div class="ventana-cuerpo">
+      <!-- ============ LADO IZQUIERDO: CÓDIGO ============ -->
+      <section class="codigo">
+        <div class="panel-tag" id="tag-codigo">EL CÓDIGO</div>
 
-              <div class="bloque-codigo" id="codigo-contador">
-                <div class="linea" data-l="1"><code class="language-javascript">function crearContador() {</code></div>
-                <div class="linea" data-l="2"><code class="language-javascript">  let contador = 0;</code></div>
-                <div class="linea" data-l="3"><code class="language-javascript">  return function () {</code></div>
-                <div class="linea" data-l="4"><code class="language-javascript">    contador++;</code></div>
-                <div class="linea" data-l="5"><code class="language-javascript">    return contador;</code></div>
-                <div class="linea" data-l="6"><code class="language-javascript">  };</code></div>
-                <div class="linea" data-l="7"><code class="language-javascript">}</code></div>
-                <div class="linea vacia" data-l="8"><code>&nbsp;</code></div>
-                <div class="linea" data-l="9"><code class="language-javascript">const incrementar = crearContador();</code></div>
-                <div class="linea" data-l="10"><code class="language-javascript">console.log(incrementar()); // 1</code></div>
-                <div class="linea" data-l="11"><code class="language-javascript">console.log(incrementar()); // 2</code></div>
-                <div class="linea vacia" data-l="12"><code>&nbsp;</code></div>
-                <div class="linea" data-l="13"><code class="language-javascript">const otro = crearContador();</code></div>
-                <div class="linea" data-l="14"><code class="language-javascript">console.log(otro()); // 1</code></div>
-              </div>
-
-              <div class="bloque-codigo oculto" id="codigo-chat">
-                <div class="linea" data-l="1"><code class="language-javascript">function createChatSession(aiModel) {</code></div>
-                <div class="linea" data-l="2"><code class="language-javascript">  const messageHistory = [];</code></div>
-                <div class="linea" data-l="3"><code class="language-javascript">  let abortController = null;</code></div>
-                <div class="linea vacia" data-l="4"><code>&nbsp;</code></div>
-                <div class="linea" data-l="5"><code class="language-javascript">  return {</code></div>
-                <div class="linea" data-l="6"><code class="language-javascript">    sendMessage(texto) {</code></div>
-                <div class="linea" data-l="7"><code class="language-javascript">      abortController = new AbortController();</code></div>
-                <div class="linea" data-l="8"><code class="language-javascript">      messageHistory.push(texto);</code></div>
-                <div class="linea" data-l="9"><code class="language-javascript">      return fetch(aiModel.url, {</code></div>
-                <div class="linea" data-l="10"><code class="language-javascript">        body: JSON.stringify(messageHistory),</code></div>
-                <div class="linea" data-l="11"><code class="language-javascript">        signal: abortController.signal,</code></div>
-                <div class="linea" data-l="12"><code class="language-javascript">      });</code></div>
-                <div class="linea" data-l="13"><code class="language-javascript">    },</code></div>
-                <div class="linea" data-l="14"><code class="language-javascript">    abortGeneration() {</code></div>
-                <div class="linea" data-l="15"><code class="language-javascript">      abortController?.abort();</code></div>
-                <div class="linea" data-l="16"><code class="language-javascript">    },</code></div>
-                <div class="linea" data-l="17"><code class="language-javascript">  };</code></div>
-                <div class="linea" data-l="18"><code class="language-javascript">}</code></div>
-                <div class="linea vacia" data-l="19"><code>&nbsp;</code></div>
-                <div class="linea" data-l="20"><code class="language-javascript">const sesionA = createChatSession(gpt);</code></div>
-                <div class="linea" data-l="21"><code class="language-javascript">const sesionB = createChatSession(claude);</code></div>
-                <div class="linea vacia" data-l="22"><code>&nbsp;</code></div>
-                <div class="linea" data-l="23"><code class="language-javascript">sesionA.sendMessage("Hola");</code></div>
-                <div class="linea" data-l="24"><code class="language-javascript">sesionA.abortGeneration();</code></div>
-              </div>
-
-            </div>
+        <div class="ventana">
+          <div class="ventana-barra">
+            <span class="dot d-rojo"></span>
+            <span class="dot d-amarillo"></span>
+            <span class="dot d-verde"></span>
+            <span class="ventana-titulo valor-swap">
+              <span class="v" id="titulo-0">problema.js</span>
+              <span class="v" id="titulo-1">closures.js</span>
+              <span class="v" id="titulo-2">chat-session.js</span>
+            </span>
           </div>
 
-          <div class="consola" id="consola">
-            <div class="consola-titulo">▸ consola</div>
-            <div class="consola-lineas">
-              <div class="log" id="log-1" data-anim>1</div>
-              <div class="log" id="log-2" data-anim>2</div>
-              <div class="log" id="log-3" data-anim>1</div>
-            </div>
-          </div>
-        </section>
+          <div class="ventana-cuerpo">
 
-        <section class="RAM">
-          <div class="panel-tag" id="tag-memoria">LA MEMORIA</div>
-
-          <div class="ventana ventana-ram">
-            <div class="ventana-barra">
-              <span class="dot d-rojo"></span>
-              <span class="dot d-amarillo"></span>
-              <span class="dot d-verde"></span>
-              <span class="ventana-titulo">memoria — lo que JS guarda mientras corre</span>
-            </div>
-
-            <div class="ram-cuerpo">
-
-              <div class="memoria" id="memoria-cap1">
-
-                <div class="caja env-global" id="env-global" data-anim>
-                  <div class="caja-titulo">Entorno Global</div>
-
-                  <div class="binding" id="b-crear" data-anim>
-                    <span class="nombre">crearContador:</span> <span class="fn">ƒ</span>
-                  </div>
-
-                  <div class="binding" id="b-incrementar" data-anim>
-                    <span class="nombre">incrementar:</span> <span class="fn">ƒ</span>
-                    <div class="mochila" id="mochila-1" data-anim>
-                      <span class="mochila-icono">🎒</span>
-                      <span class="mochila-var">contador: <span class="valor" id="val-contador">0</span></span>
-                    </div>
-                    <div class="etiqueta" id="tag-closure" data-anim>← esto es el closure</div>
-                  </div>
-
-                  <div class="binding" id="b-otro" data-anim>
-                    <span class="nombre">otro:</span> <span class="fn">ƒ</span>
-                    <div class="mochila" id="mochila-2" data-anim>
-                      <span class="mochila-icono">🎒</span>
-                      <span class="mochila-var">contador: <span class="valor" id="val-otro">0</span></span>
-                    </div>
-                  </div>
-                </div>
-
-                <div class="caja stack" id="stack" data-anim>
-                  <div class="caja-titulo">Call Stack — funciones ejecutándose AHORA</div>
-                  <div class="frames">
-                    <div class="slot">
-                      <div class="frame" id="frame-inc" data-anim>incrementar()</div>
-                      <div class="frame" id="frame-crear" data-anim>
-                        crearContador()
-                        <div class="local">contador: 0</div>
-                      </div>
-                      <div class="frame" id="frame-crear2" data-anim>
-                        crearContador()
-                        <div class="local">contador: 0</div>
-                      </div>
-                    </div>
-                    <div class="frame base">global()</div>
-                  </div>
-                </div>
+            <!-- Capítulo 1: contador -->
+            <div class="bloque-codigo" id="codigo-problema">
+              <div class="linea" data-l="1"><code class="language-javascript">let contador = 0; // global 😬</code>
               </div>
-
-              <div class="memoria oculto" id="memoria-cap2">
-                <div class="cap2-titulo" data-anim>Cada chat abierto = un closure vivo</div>
-
-                <div class="sesion" id="sesion-a" data-anim>
-                  <div class="sesion-cabecera">sesionA <span class="modelo">· gpt</span></div>
-                  <div class="mochila grande">
-                    <span class="mochila-icono">🎒</span>
-                    <div class="mochila-vars">
-                      <div class="mochila-var">messageHistory:
-                        <span class="valor-swap">
-                          <span class="v" id="histA-0">[]</span>
-                          <span class="v" id="histA-1">["Hola"]</span>
-                        </span>
-                      </div>
-                      <div class="mochila-var">abortController:
-                        <span class="valor-swap">
-                          <span class="v v-null" id="abortA-null">null</span>
-                          <span class="v v-activo" id="abortA-activo">✓ activo</span>
-                          <span class="v v-abortado" id="abortA-abortado">✕ abortado</span>
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                  <button class="boton-detener" id="detener-a" type="button">■ Detener</button>
-                </div>
-
-                <div class="etiqueta gc" id="tag-gc" data-anim>♻️ mochila liberada por el Garbage Collector</div>
-
-                <div class="sesion" id="sesion-b" data-anim>
-                  <div class="sesion-cabecera">sesionB <span class="modelo">· claude</span></div>
-                  <div class="mochila grande">
-                    <span class="mochila-icono">🎒</span>
-                    <div class="mochila-vars">
-                      <div class="mochila-var">messageHistory: <span class="v">[]</span></div>
-                      <div class="mochila-var">abortController: <span class="v v-null">null</span></div>
-                    </div>
-                  </div>
-                  <button class="boton-detener" type="button">■ Detener</button>
-                </div>
-
-                <div class="cierre" id="cierre" data-anim>
-                  Cada closure recuerda su propio mundo.
-                  <div class="cierre-sub">JavaScript × IA · EP. 01</div>
-                </div>
-              </div>
-
+              <div class="linea vacia" data-l="2"><code>&nbsp;</code></div>
+              <div class="linea" data-l="3"><code class="language-javascript">function sumarLike() {</code></div>
+              <div class="linea" data-l="4"><code class="language-javascript">  contador++;</code></div>
+              <div class="linea" data-l="5"><code class="language-javascript">}</code></div>
+              <div class="linea" data-l="6"><code class="language-javascript">function sumarVisita() {</code></div>
+              <div class="linea" data-l="7"><code class="language-javascript">  contador++; // ¡la misma!</code></div>
+              <div class="linea" data-l="8"><code class="language-javascript">}</code></div>
+              <div class="linea vacia" data-l="9"><code>&nbsp;</code></div>
+              <div class="linea" data-l="10"><code class="language-javascript">sumarLike();   // 1</code></div>
+              <div class="linea" data-l="11"><code class="language-javascript">sumarVisita(); // 2</code></div>
+              <div class="linea" data-l="12"><code
+                  class="language-javascript">sumarLike();   // 3 ¿de quién es este número?</code></div>
             </div>
+
+            <div class="bloque-codigo oculto" id="codigo-contador">
+              <div class="linea" data-l="1"><code class="language-javascript">function crearContador() {</code></div>
+              <div class="linea" data-l="2"><code class="language-javascript">  let contador = 0;</code></div>
+              <div class="linea" data-l="3"><code class="language-javascript">  return function () {</code></div>
+              <div class="linea" data-l="4"><code class="language-javascript">    contador++;</code></div>
+              <div class="linea" data-l="5"><code class="language-javascript">    return contador;</code></div>
+              <div class="linea" data-l="6"><code class="language-javascript">  };</code></div>
+              <div class="linea" data-l="7"><code class="language-javascript">}</code></div>
+              <div class="linea vacia" data-l="8"><code>&nbsp;</code></div>
+              <div class="linea" data-l="9"><code
+                  class="language-javascript">const incrementar = crearContador();</code></div>
+              <div class="linea" data-l="10"><code class="language-javascript">console.log(incrementar()); // 1</code>
+              </div>
+              <div class="linea" data-l="11"><code class="language-javascript">console.log(incrementar()); // 2</code>
+              </div>
+              <div class="linea vacia" data-l="12"><code>&nbsp;</code></div>
+              <div class="linea" data-l="13"><code class="language-javascript">const otro = crearContador();</code>
+              </div>
+              <div class="linea" data-l="14"><code class="language-javascript">console.log(otro()); // 1</code></div>
+            </div>
+
+            <!-- Capítulo 2: sesiones de chat -->
+            <div class="bloque-codigo oculto" id="codigo-chat">
+              <div class="linea" data-l="1"><code
+                  class="language-javascript">function createChatSession(aiModel) {</code></div>
+              <div class="linea" data-l="2"><code class="language-javascript">  const messageHistory = [];</code></div>
+              <div class="linea" data-l="3"><code class="language-javascript">  let abortController = null;</code></div>
+              <div class="linea vacia" data-l="4"><code>&nbsp;</code></div>
+              <div class="linea" data-l="5"><code class="language-javascript">  return {</code></div>
+              <div class="linea" data-l="6"><code class="language-javascript">    sendMessage(texto) {</code></div>
+              <div class="linea" data-l="7"><code
+                  class="language-javascript">      abortController = new AbortController();</code></div>
+              <div class="linea" data-l="8"><code class="language-javascript">      messageHistory.push(texto);</code>
+              </div>
+              <div class="linea" data-l="9"><code class="language-javascript">      return fetch(aiModel.url, {</code>
+              </div>
+              <div class="linea" data-l="10"><code
+                  class="language-javascript">        body: JSON.stringify(messageHistory),</code></div>
+              <div class="linea" data-l="11"><code
+                  class="language-javascript">        signal: abortController.signal,</code></div>
+              <div class="linea" data-l="12"><code class="language-javascript">      });</code></div>
+              <div class="linea" data-l="13"><code class="language-javascript">    },</code></div>
+              <div class="linea" data-l="14"><code class="language-javascript">    abortGeneration() {</code></div>
+              <div class="linea" data-l="15"><code class="language-javascript">      abortController?.abort();</code>
+              </div>
+              <div class="linea" data-l="16"><code class="language-javascript">    },</code></div>
+              <div class="linea" data-l="17"><code class="language-javascript">  };</code></div>
+              <div class="linea" data-l="18"><code class="language-javascript">}</code></div>
+              <div class="linea vacia" data-l="19"><code>&nbsp;</code></div>
+              <div class="linea" data-l="20"><code
+                  class="language-javascript">const sesionA = createChatSession(gpt);</code></div>
+              <div class="linea" data-l="21"><code
+                  class="language-javascript">const sesionB = createChatSession(claude);</code></div>
+              <div class="linea vacia" data-l="22"><code>&nbsp;</code></div>
+              <div class="linea" data-l="23"><code class="language-javascript">sesionA.sendMessage("Hola");</code></div>
+              <div class="linea" data-l="24"><code class="language-javascript">sesionB.sendMessage("Che");</code></div>
+              <div class="linea" data-l="25"><code class="language-javascript">sesionA.abortGeneration();</code></div>
+            </div>
+
           </div>
-        </section>
-      </div>
-    </div><!-- /camara -->
-
-    <div class="tarjeta" id="tarjeta-def">
-      <div class="tarjeta-inner">
-        <div class="tarjeta-eyebrow t-el">DEFINICIÓN</div>
-        <div class="tarjeta-simbolo t-el"><span class="fn-big">ƒ</span><span class="mas">+</span><span class="emoji-big">🎒</span></div>
-        <h3 class="tarjeta-titulo t-el">Closure</h3>
-        <p class="tarjeta-texto t-el">Una función que viaja con las variables del lugar donde <b>nació</b>… aunque ese lugar ya no exista.</p>
-      </div>
-    </div>
-
-    <div class="tarjeta" id="tarjeta-usos">
-      <div class="tarjeta-inner">
-        <div class="tarjeta-eyebrow t-el">LOS USÁS TODOS LOS DÍAS</div>
-        <h3 class="tarjeta-titulo t-el">Closures escondidos en tu código</h3>
-        <div class="chips">
-          <div class="chip">useState() de React</div>
-          <div class="chip">addEventListener</div>
-          <div class="chip">debounce / throttle</div>
-          <div class="chip">streaming de tokens</div>
-          <div class="chip destacada">🤖 sesiones de chat con IA</div>
         </div>
+
+        <!-- Consola -->
+        <div class="consola" id="consola">
+          <div class="consola-titulo">▸ consola</div>
+          <div class="consola-lineas">
+            <div class="log" id="log-1" data-anim>1</div>
+            <div class="log" id="log-2" data-anim>2</div>
+            <div class="log" id="log-3" data-anim>1</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ LADO DERECHO: MEMORIA (enmarcada) ============ -->
+      <section class="RAM">
+        <div class="panel-tag" id="tag-memoria">LA MEMORIA</div>
+
+        <div class="ventana ventana-ram">
+          <div class="ventana-barra">
+            <span class="dot d-rojo"></span>
+            <span class="dot d-amarillo"></span>
+            <span class="dot d-verde"></span>
+            <span class="ventana-titulo">memoria — lo que JS guarda mientras corre</span>
+          </div>
+
+          <div class="ram-cuerpo">
+
+            <!-- Capítulo 1 -->
+            <div class="memoria" id="memoria-cap0">
+              <div class="caja" id="caja-problema" data-anim>
+                <div class="caja-titulo">Entorno Global — territorio de nadie</div>
+                <div class="binding" id="b-global" data-anim>
+                  <span class="nombre">contador:</span>
+                  <span class="valor" id="val-global">0</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="memoria oculto" id="memoria-cap1">
+
+              <div class="caja env-global" id="env-global" data-anim>
+                <div class="caja-titulo">Entorno Global</div>
+
+                <div class="binding" id="b-crear" data-anim>
+                  <span class="nombre">crearContador:</span> <span class="fn">ƒ</span>
+                </div>
+
+                <div class="binding" id="b-incrementar" data-anim>
+                  <span class="nombre">incrementar:</span> <span class="fn">ƒ</span>
+                  <div class="mochila" id="mochila-1" data-anim>
+                    <span class="mochila-icono">🎒</span>
+                    <span class="mochila-var">contador: <span class="valor" id="val-contador">0</span></span>
+                  </div>
+                  <div class="etiqueta" id="tag-closure" data-anim>← esto es el closure</div>
+                </div>
+
+                <div class="binding" id="b-otro" data-anim>
+                  <span class="nombre">otro:</span> <span class="fn">ƒ</span>
+                  <div class="mochila" id="mochila-2" data-anim>
+                    <span class="mochila-icono">🎒</span>
+                    <span class="mochila-var">contador: <span class="valor" id="val-otro">0</span></span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="caja stack" id="stack" data-anim>
+                <div class="caja-titulo">Call Stack — funciones ejecutándose AHORA</div>
+                <div class="frames">
+                  <div class="slot">
+                    <div class="frame" id="frame-inc" data-anim>incrementar()</div>
+                    <div class="frame" id="frame-crear" data-anim>
+                      crearContador()
+                      <div class="local">contador: 0</div>
+                    </div>
+                    <div class="frame" id="frame-crear2" data-anim>
+                      crearContador()
+                      <div class="local">contador: 0</div>
+                    </div>
+                  </div>
+                  <div class="frame base">global()</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Capítulo 2 -->
+            <div class="memoria oculto" id="memoria-cap2">
+              <div class="cap2-titulo" data-anim>Cada chat abierto = un closure vivo</div>
+
+              <div class="sesion" id="sesion-a" data-anim>
+                <div class="sesion-cabecera">sesionA <span class="modelo">· gpt</span></div>
+                <div class="mochila grande">
+                  <span class="mochila-icono">🎒</span>
+                  <div class="mochila-vars">
+                    <div class="mochila-var">messageHistory:
+                      <span class="valor-swap">
+                        <span class="v" id="histA-0">[]</span>
+                        <span class="v" id="histA-1">["Hola"]</span>
+                      </span>
+                    </div>
+                    <div class="mochila-var">abortController:
+                      <span class="valor-swap">
+                        <span class="v v-null" id="abortA-null">null</span>
+                        <span class="v v-activo" id="abortA-activo">✓ activo</span>
+                        <span class="v v-abortado" id="abortA-abortado">✕ abortado</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <button class="boton-detener" id="detener-a" type="button">■ Detener</button>
+              </div>
+
+              <div class="etiqueta gc" id="tag-gc" data-anim>♻️ mochila liberada por el Garbage Collector</div>
+
+              <div class="sesion" id="sesion-b" data-anim>
+                <div class="sesion-cabecera">sesionB <span class="modelo">· claude</span></div>
+                <div class="mochila grande">
+                  <span class="mochila-icono">🎒</span>
+                  <div class="mochila-vars">
+                    <div class="mochila-var">messageHistory:
+                      <span class="valor-swap">
+                        <span class="v" id="histB-0">[]</span>
+                        <span class="v" id="histB-1">["Che"]</span>
+                      </span>
+                    </div>
+                    <div class="mochila-var">abortController:
+                      <span class="valor-swap">
+                        <span class="v v-null" id="abortB-null">null</span>
+                        <span class="v v-activo" id="abortB-activo">✓ activo</span>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                <button class="boton-detener" type="button">■ Detener</button>
+              </div>
+
+              <div class="cierre" id="cierre" data-anim>
+                Cada closure recuerda su propio mundo.
+                <div class="cierre-sub">JavaScript × IA · EP. 01</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </div>
+  </div><!-- /camara -->
+
+  <!-- ============ TARJETAS DE CONCEPTO (escenas intermedias) ============ -->
+  <div class="tarjeta" id="tarjeta-def">
+    <div class="tarjeta-inner">
+      <div class="tarjeta-eyebrow t-el">DEFINICIÓN</div>
+      <div class="tarjeta-simbolo t-el"><span class="fn-big">ƒ</span><span class="mas">+</span><span
+          class="emoji-big">🎒</span></div>
+      <h3 class="tarjeta-titulo t-el">Closure</h3>
+      <p class="tarjeta-texto t-el">Una función que viaja con las variables del lugar donde <b>nació</b>… aunque ese
+        lugar ya no exista.</p>
+    </div>
+  </div>
+
+  <div class="tarjeta" id="tarjeta-usos">
+    <div class="tarjeta-inner">
+      <div class="tarjeta-eyebrow t-el">LOS USÁS TODOS LOS DÍAS</div>
+      <h3 class="tarjeta-titulo t-el">Closures escondidos en tu código</h3>
+      <div class="chips">
+        <div class="chip">useState() de React</div>
+        <div class="chip">addEventListener</div>
+        <div class="chip">debounce / throttle</div>
+        <div class="chip">streaming de tokens</div>
+        <div class="chip destacada">🤖 sesiones de chat con IA</div>
       </div>
     </div>
+  </div>
 
-    <div class="outro" id="outro">
-      <div class="outro-eyebrow o-el">GRACIAS POR VER · JAVASCRIPT × IA</div>
-      <h2 class="outro-titulo o-el">Un fundamento clave.</h2>
-      <div class="outro-cta o-el">SUSCRIBITE 🔔</div>
-      <div class="outro-next o-el">▶ EP. 02 — Coerción - ¿Por qué la IA se equivoca con esto?</div>
+  <!-- ============ OUTRO ============ -->
+  <div class="tarjeta quiz" id="quiz-1">
+    <div class="tarjeta-inner">
+      <div class="tarjeta-eyebrow t-el">PREDECILO ANTES DE SEGUIR</div>
+      <h3 class="tarjeta-titulo t-el">Llamamos <code class="inline">incrementar()</code> otra vez.<br>¿Qué imprime?</h3>
+      <div class="opciones t-el">
+        <div class="opcion">1</div>
+        <div class="opcion correcta">2</div>
+        <div class="opcion">Error</div>
+      </div>
     </div>
+  </div>
 
-    <div id="narracion">
-      <div class="nar" data-n="1">A la izquierda, el <b>código</b>. A la derecha, lo que pasa en la <b>memoria</b> mientras se ejecuta.</div>
-      <div class="nar" data-n="2">Definir una función <b>no la ejecuta</b>. Solo queda guardada en memoria.</div>
-      <div class="nar" data-n="3">Al llamarla, entra al <b>Call Stack</b> y nace su variable local: <code>contador = 0</code>.</div>
-      <div class="nar" data-n="4">La función termina… pero la variable <b>no muere</b>: la función retornada se la lleva en su mochila. Eso es un <b>closure</b>.</div>
-      <div class="nar" data-n="6">Cada llamada abre la mochila, la <b>modifica</b>… y la vuelve a guardar.</div>
-      <div class="nar" data-n="7">El closure <b>recuerda</b>: ahora vale 2. Sin variables globales. Sin clases.</div>
-      <div class="nar" data-n="8">Otra instancia, <b>otra mochila</b>. Estados 100% independientes.</div>
-      <div class="nar" data-n="10">¿Y esto para qué sirve <b>hoy</b>? Abrí cualquier chat con IA…</div>
-      <div class="nar" data-n="11">Cada conversación es un closure: guarda <b>tu historial</b> y <b>tu botón de detener</b>.</div>
-      <div class="nar" data-n="12">Mandás un mensaje… y solo cambia la mochila de <b>esa</b> sesión.</div>
-      <div class="nar" data-n="13">El botón <b>Detener</b> sabe exactamente qué petición cancelar. Closures en producción.</div>
-      <div class="nar" data-n="14">Cerrás el chat y nadie más referencia la sesión: el <b>Garbage Collector</b> recicla la mochila. Los closures viven mientras alguien los <b>recuerde</b>.</div>
+  <div class="tarjeta quiz" id="quiz-2">
+    <div class="tarjeta-inner">
+      <div class="tarjeta-eyebrow t-el">PREDECILO ANTES DE SEGUIR</div>
+      <h3 class="tarjeta-titulo t-el">La mochila nueva arranca en 0.<br><code class="inline">otro()</code> → ¿imprime…?
+      </h3>
+      <div class="opciones t-el">
+        <div class="opcion correcta">1</div>
+        <div class="opcion">3</div>
+      </div>
     </div>
+  </div>
 
-<div id="zonas-seguras">
-  <div class="zona z-abajo"></div>
-  <div class="zona z-derecha"></div>
-  <div class="zona z-arriba"></div>
-  <div class="zona-label">zona de UI de TikTok / Shorts — no poner texto acá</div>
-</div>
-
-    <div class="hud" id="hud">
-      Paso <span id="hud-n">0</span> / <span id="hud-total">?</span>
-      <span class="hud-teclas">→ avanzar · ← retroceder · H ocultar</span>
+  <div class="tarjeta" id="tarjeta-recap">
+    <div class="tarjeta-inner">
+      <div class="tarjeta-eyebrow t-el">EN 3 IDEAS</div>
+      <div class="recap-item t-el">🎒 Una función retornada se lleva las variables que necesita.</div>
+      <div class="recap-item t-el">🔒 Cada instancia tiene su propia mochila: estado privado, sin clases.</div>
+      <div class="recap-item t-el">♻️ Viven mientras alguien las referencie. Después, el Garbage Collector.</div>
     </div>
+  </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/javascript.min.js"></script>
-    <script src="script.js"></script>
-  </body>
+  <div class="outro" id="outro">
+    <div class="outro-eyebrow o-el">GRACIAS POR VER · JAVASCRIPT × IA</div>
+    <h2 class="outro-titulo o-el">Un fundamento clave.</h2>
+    <div class="outro-cta o-el">SUSCRIBITE 🔔</div>
+    <div class="outro-next o-el">▶ EP. 02 — Coerción - ¿Por qué la IA se equivoca con esto?</div>
+  </div>
+
+  <!-- ============ NARRACIÓN (la "voz" del video) ============ -->
+  <div id="narracion">
+    <div class="nar" data-n="1">A la izquierda, el <b>código</b>. A la derecha, lo que pasa en la <b>memoria</b>
+      mientras se ejecuta.</div>
+    <div class="nar" data-n="2">Antes de la solución, el <b>problema</b>: una variable global que todos pueden tocar.
+    </div>
+    <div class="nar" data-n="3">Likes y visitas escribiendo la <b>misma</b> memoria. Así nacen los bugs imposibles de
+      rastrear.</div>
+    <div class="nar" data-n="4">JavaScript tiene una salida elegante. No es una clase: es una <b>mochila</b>.</div>
+    <div class="nar" data-n="5">Definir una función <b>no la ejecuta</b>. Solo queda guardada en memoria.</div>
+    <div class="nar" data-n="6">Al llamarla, entra al <b>Call Stack</b> y nace su variable local:
+      <code>contador = 0</code>.
+    </div>
+    <div class="nar" data-n="7">La función termina… pero la variable <b>no muere</b>: la función retornada se la lleva
+      en su mochila. Eso es un <b>closure</b>.</div>
+    <div class="nar" data-n="9">Cada llamada abre la mochila, la <b>modifica</b>… y la vuelve a guardar.</div>
+    <div class="nar" data-n="11">El closure <b>recuerda</b>: vale 2. Sin variables globales. Sin clases.</div>
+    <div class="nar" data-n="12">Otra instancia: <code>crearContador()</code> corre de nuevo y arma una mochila
+      <b>NUEVA</b>.
+    </div>
+    <div class="nar" data-n="14">Imprime <b>1</b>. Mochilas separadas: estados 100% independientes.</div>
+    <div class="nar" data-n="16">¿Y esto para qué sirve <b>hoy</b>? Abrí cualquier chat con IA…</div>
+    <div class="nar" data-n="17">Cada conversación es un closure: guarda <b>tu historial</b> y <b>tu botón de
+        detener</b>.</div>
+    <div class="nar" data-n="18">Mandás un mensaje… y solo cambia la mochila de <b>esa</b> sesión.</div>
+    <div class="nar" data-n="19">La otra sesión <b>ni se entera</b>. Dos mochilas, dos mundos.</div>
+    <div class="nar" data-n="20">El botón <b>Detener</b> sabe exactamente qué petición cancelar. Closures en producción.
+    </div>
+    <div class="nar" data-n="21">Cerrás el chat y nadie más referencia la sesión: el <b>Garbage Collector</b> recicla la
+      mochila.</div>
+  </div>
+
+  <!-- Zonas seguras para Shorts/TikTok (tecla G) -->
+  <div id="zonas-seguras">
+    <div class="zona z-abajo"></div>
+    <div class="zona z-derecha"></div>
+    <div class="zona z-arriba"></div>
+    <div class="zona-label">zona de UI de TikTok / Shorts — no poner texto acá</div>
+  </div>
+
+  <!-- HUD del director (tecla H para ocultar) -->
+  <div class="hud" id="hud">
+    Paso <span id="hud-n">0</span> / <span id="hud-total">?</span>
+    <span class="hud-teclas">→ avanzar · ← retroceder · H ocultar</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/highlight.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.11.1/languages/javascript.min.js"></script>
+  <script src="script.js"></script>
+</body>
+
 </html>

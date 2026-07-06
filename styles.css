@@ -1,39 +1,64 @@
+/* ============================================================
+   Ensayo visual: Closures — estilos
+   Paleta basada en Atom One Dark para que el código y la
+   "memoria" se sientan parte del mismo entorno.
+   ============================================================ */
+
 :root {
-  --fondo:        #1f2227; 
-  --ventana:      #282c34;  
-  --panel:        #2e333d;
-  --borde:        #3b4048;
-  --texto:        #abb2bf;
-  --texto-suave:  #6b7280;
-  --azul:         #61afef; 
-  --verde:        #98c379;  
-  --amarillo:     #e5c07b;
-  --purpura:      #c678dd; 
-  --rojo:         #e06c75;  
+  --fondo: #1f2227;
+  /* fondo de página, un paso más oscuro que la ventana */
+  --ventana: #282c34;
+  /* fondo del editor (atom-one-dark) */
+  --panel: #2e333d;
+  --borde: #3b4048;
+  --texto: #abb2bf;
+  --texto-suave: #6b7280;
+  --azul: #61afef;
+  /* funciones */
+  --verde: #98c379;
+  /* valores */
+  --amarillo: #e5c07b;
+  /* frames del stack */
+  --purpura: #c678dd;
+  /* mochilas / closures */
+  --rojo: #e06c75;
+  /* abort */
   --mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
-  --ui:   "Inter", system-ui, Arial, sans-serif;
+  --ui: "Inter", system-ui, Arial, sans-serif;
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-html { font-size: 16px; }
+html {
+  font-size: 16px;
+}
 
 body {
   font-family: var(--ui);
   line-height: 1.6;
   color: var(--texto);
   background-color: var(--fondo);
-  overflow: hidden; 
+  overflow: hidden;
+  /* set de grabación fijo, sin scroll accidental */
 }
 
 .container {
   display: flex;
   gap: 24px;
   min-height: 100vh;
-  padding: 28px 28px 130px; 
+  padding: 28px 28px 130px;
+  /* reserva abajo para la barra de narración */
 }
 
-.oculto { display: none; }
+.oculto {
+  display: none;
+}
+
+/* ============ LADO IZQUIERDO: CÓDIGO ============ */
 
 .codigo {
   width: 620px;
@@ -60,10 +85,23 @@ body {
   border-bottom: 1px solid var(--borde);
 }
 
-.dot { width: 11px; height: 11px; border-radius: 50%; }
-.d-rojo     { background: #e06c75; }
-.d-amarillo { background: #e5c07b; }
-.d-verde    { background: #98c379; }
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.d-rojo {
+  background: #e06c75;
+}
+
+.d-amarillo {
+  background: #e5c07b;
+}
+
+.d-verde {
+  background: #98c379;
+}
 
 .ventana-titulo {
   margin-left: 10px;
@@ -72,7 +110,9 @@ body {
   color: var(--texto-suave);
 }
 
-.ventana-titulo .v { color: inherit; }
+.ventana-titulo .v {
+  color: inherit;
+}
 
 .ventana-cuerpo {
   padding: 18px 0;
@@ -140,6 +180,8 @@ body {
   color: var(--texto-suave);
 }
 
+/* ============ LADO DERECHO: MEMORIA ============ */
+
 .RAM {
   flex: 1;
   padding: 4px 8px;
@@ -186,9 +228,16 @@ body {
   border-radius: 6px;
 }
 
-.binding .nombre { color: var(--texto); }
-.binding .fn     { color: var(--azul); font-weight: 700; }
+.binding .nombre {
+  color: var(--texto);
+}
 
+.binding .fn {
+  color: var(--azul);
+  font-weight: 700;
+}
+
+/* Mochila (el closure) */
 .mochila {
   display: inline-flex;
   align-items: center;
@@ -201,18 +250,36 @@ body {
   font-size: 0.85rem;
 }
 
-.mochila-icono { font-size: 0.95rem; }
-.mochila-var   { color: var(--texto); white-space: nowrap; }
-.mochila .valor { color: var(--verde); font-weight: 700; }
+.mochila-icono {
+  font-size: 0.95rem;
+}
 
+.mochila-var {
+  color: var(--texto);
+  white-space: nowrap;
+}
+
+.mochila .valor {
+  color: var(--verde);
+  font-weight: 700;
+}
+
+/* Call stack */
 .frames {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.slot { display: grid; }
-.slot .frame { grid-area: 1 / 1; }
+/* Todos los frames comparten la misma "ranura" encima de global():
+   como nunca hay dos visibles a la vez, se superponen sin dejar huecos */
+.slot {
+  display: grid;
+}
+
+.slot .frame {
+  grid-area: 1 / 1;
+}
 
 .frame {
   font-family: var(--mono);
@@ -235,6 +302,8 @@ body {
   border-color: var(--borde);
   background: transparent;
 }
+
+/* ---- Capítulo 2: sesiones ---- */
 
 .cap2-titulo {
   font-size: 1.05rem;
@@ -278,19 +347,40 @@ body {
   gap: 4px;
 }
 
+/* Valores intercambiables (crossfade reversible con GSAP) */
 .valor-swap {
   position: relative;
   display: inline-block;
   color: var(--verde);
 }
 
-.valor-swap .v { position: absolute; left: 0; top: 0; white-space: nowrap; }
-.valor-swap .v:first-child { position: static; }
+.valor-swap .v {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
 
-.v         { color: var(--verde); }
-.v-null    { color: var(--texto-suave); }
-.v-activo  { color: var(--verde); }
-.v-abortado{ color: var(--rojo); font-weight: 700; }
+.valor-swap .v:first-child {
+  position: static;
+}
+
+.v {
+  color: var(--verde);
+}
+
+.v-null {
+  color: var(--texto-suave);
+}
+
+.v-activo {
+  color: var(--verde);
+}
+
+.v-abortado {
+  color: var(--rojo);
+  font-weight: 700;
+}
 
 .boton-detener {
   align-self: flex-start;
@@ -313,11 +403,15 @@ body {
   text-align: center;
 }
 
+/* ============ CÁMARA VIRTUAL ============ */
+
 #camara {
   transform-origin: 0 0;
   will-change: transform;
   position: relative;
 }
+
+/* ============ INTRO ============ */
 
 .intro {
   position: fixed;
@@ -347,8 +441,13 @@ body {
   display: flex;
 }
 
-.tch { display: inline-block; }
-.tch-emoji { margin-left: 0.18em; }
+.tch {
+  display: inline-block;
+}
+
+.tch-emoji {
+  margin-left: 0.18em;
+}
 
 .intro-linea {
   width: 130px;
@@ -362,6 +461,8 @@ body {
   font-size: 1.15rem;
   color: var(--texto);
 }
+
+/* ============ CHIP VOLADOR (variable en tránsito) ============ */
 
 .volador {
   position: absolute;
@@ -381,6 +482,8 @@ body {
   box-shadow: 0 6px 22px rgba(198, 120, 221, 0.25);
 }
 
+/* ============ HUD del director ============ */
+
 .hud {
   position: fixed;
   right: 16px;
@@ -398,8 +501,12 @@ body {
   align-items: center;
 }
 
-.hud-teclas { opacity: 0.6; }
+.hud-teclas {
+  opacity: 0.6;
+}
 
+/* Punto que se enciende mientras hay una animación en curso
+   (las flechas se ignoran hasta que termine, a propósito) */
 .hud::before {
   content: "";
   width: 7px;
@@ -413,19 +520,37 @@ body {
   background: var(--verde);
 }
 
-.RAM { padding: 0; }
-.ram-titulo { display: none; }
+/* ============================================================
+   V3 — Memoria enmarcada, narración, flechas y etiquetas
+   ============================================================ */
 
-.ventana-ram { height: 100%; display: flex; flex-direction: column; }
+/* La memoria ahora es una segunda ventana, simétrica al editor */
+.RAM {
+  padding: 0;
+}
+
+.ram-titulo {
+  display: none;
+}
+
+.ventana-ram {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
 
 .ram-cuerpo {
   flex: 1;
   padding: 22px;
+  /* grilla de puntos sutil: se siente "placa de memoria" */
   background-image: radial-gradient(rgba(171, 178, 191, 0.07) 1px, transparent 1px);
   background-size: 22px 22px;
 }
 
-.codigo { position: relative; }
+/* Etiquetas gigantes de orientación (paso 1: qué es cada panel) */
+.codigo {
+  position: relative;
+}
 
 .panel-tag {
   position: absolute;
@@ -447,6 +572,7 @@ body {
   visibility: hidden;
 }
 
+/* Etiqueta chica junto a la mochila */
 .etiqueta {
   font-family: var(--mono);
   font-size: 0.82rem;
@@ -454,6 +580,7 @@ body {
   white-space: nowrap;
 }
 
+/* Capa de flechas */
 #flechas {
   position: absolute;
   inset: 0;
@@ -472,6 +599,7 @@ body {
   filter: drop-shadow(0 0 6px rgba(198, 120, 221, 0.45));
 }
 
+/* Narración: la "voz" del video, tipo lower-third */
 #narracion {
   position: fixed;
   left: 50%;
@@ -498,7 +626,10 @@ body {
   visibility: hidden;
 }
 
-.nar b { color: var(--purpura); font-weight: 600; }
+.nar b {
+  color: var(--purpura);
+  font-weight: 600;
+}
 
 .nar code {
   font-family: var(--mono);
@@ -506,6 +637,7 @@ body {
   color: var(--verde);
 }
 
+/* Cierre con tag de la serie */
 .cierre-sub {
   margin-top: 8px;
   font-family: var(--mono);
@@ -515,6 +647,11 @@ body {
   letter-spacing: 0.15em;
 }
 
+/* ============================================================
+   V4 — Tarjetas de concepto, escena GC, outro y pantallas chicas
+   ============================================================ */
+
+/* Tarjetas de concepto (escenas intermedias sobre el set atenuado) */
 .tarjeta {
   position: fixed;
   inset: 0;
@@ -566,7 +703,9 @@ body {
   color: var(--texto-suave);
 }
 
-.emoji-big { font-size: 3.2rem; }
+.emoji-big {
+  font-size: 3.2rem;
+}
 
 .tarjeta-titulo {
   font-family: var(--ui);
@@ -582,8 +721,12 @@ body {
   color: var(--texto);
 }
 
-.tarjeta-texto b { color: var(--purpura); font-weight: 600; }
+.tarjeta-texto b {
+  color: var(--purpura);
+  font-weight: 600;
+}
 
+/* Chips de usos reales */
 .chips {
   display: flex;
   flex-wrap: wrap;
@@ -604,12 +747,14 @@ body {
   visibility: hidden;
 }
 
+/* Escena Garbage Collector */
 .etiqueta.gc {
   align-self: center;
   font-size: 0.9rem;
   color: var(--verde);
 }
 
+/* Outro */
 .outro {
   position: fixed;
   inset: 0;
@@ -660,49 +805,136 @@ body {
   padding: 10px 20px;
 }
 
+/* Pantallas más bajas (notebooks): que el código nunca toque la narración */
 @media (max-height: 860px) {
-  html { font-size: 15px; }
-  .linea code { font-size: 0.88rem; }
-  .ventana-cuerpo { min-height: 470px; }
-  .ram-cuerpo { padding: 16px; }
-  .memoria { gap: 14px; }
+  html {
+    font-size: 15px;
+  }
+
+  .linea code {
+    font-size: 0.88rem;
+  }
+
+  .ventana-cuerpo {
+    min-height: 470px;
+  }
+
+  .ram-cuerpo {
+    padding: 16px;
+  }
+
+  .memoria {
+    gap: 14px;
+  }
 }
 
-body.modo-short { overflow: hidden; }
+/* ============================================================
+   V5 — MODO SHORT (9:16 para YouTube Shorts / TikTok)
+   Se activa con ?modo=short en la URL (clase en <body>).
+   Grabar en ventana 540×960 (Retina/2x → master 1080×1920).
+   ============================================================ */
+
+body.modo-short {
+  overflow: hidden;
+}
+
+body.modo-short html {
+  font-size: 14px;
+}
 
 body.modo-short .container {
   flex-direction: column;
   gap: 12px;
-  padding: 14px 14px 96px; /* reserva para la narración */
+  padding: 14px 14px 96px;
+  /* reserva para la narración */
   min-height: 100vh;
 }
 
-body.modo-short .codigo { width: 100%; }
+body.modo-short .codigo {
+  width: 100%;
+}
 
 body.modo-short .ventana-cuerpo {
   min-height: 0;
   padding: 10px 0;
 }
 
-body.modo-short .linea { padding: 0 10px 0 0; }
-body.modo-short .linea::before { width: 30px; padding-right: 10px; font-size: 0.68rem; }
-body.modo-short .linea code { font-size: 0.76rem; }
+body.modo-short .linea {
+  padding: 0 10px 0 0;
+}
 
-body.modo-short .consola { min-height: 64px; padding: 8px 14px; }
-body.modo-short .log { font-size: 0.8rem; }
+body.modo-short .linea::before {
+  width: 30px;
+  padding-right: 10px;
+  font-size: 0.68rem;
+}
 
-body.modo-short .ram-cuerpo { padding: 12px; }
-body.modo-short .memoria { gap: 10px; }
-body.modo-short .caja { padding: 10px 12px; }
-body.modo-short .binding { font-size: 0.8rem; padding: 4px 6px; gap: 8px; }
-body.modo-short .mochila { font-size: 0.74rem; padding: 4px 10px; }
-body.modo-short .etiqueta { font-size: 0.7rem; }
-body.modo-short .frame { font-size: 0.76rem; padding: 5px 10px; }
-body.modo-short .sesion { padding: 10px 12px; gap: 8px; }
-body.modo-short .cap2-titulo { font-size: 0.9rem; }
-body.modo-short .mochila-var { font-size: 0.78rem; }
-body.modo-short .boton-detener { font-size: 0.74rem; padding: 4px 10px; }
-body.modo-short .cierre { font-size: 1rem; }
+body.modo-short .linea code {
+  font-size: 0.76rem;
+}
+
+body.modo-short .consola {
+  min-height: 64px;
+  padding: 8px 14px;
+}
+
+body.modo-short .log {
+  font-size: 0.8rem;
+}
+
+body.modo-short .ram-cuerpo {
+  padding: 12px;
+}
+
+body.modo-short .memoria {
+  gap: 10px;
+}
+
+body.modo-short .caja {
+  padding: 10px 12px;
+}
+
+body.modo-short .binding {
+  font-size: 0.8rem;
+  padding: 4px 6px;
+  gap: 8px;
+}
+
+body.modo-short .mochila {
+  font-size: 0.74rem;
+  padding: 4px 10px;
+}
+
+body.modo-short .etiqueta {
+  font-size: 0.7rem;
+}
+
+body.modo-short .frame {
+  font-size: 0.76rem;
+  padding: 5px 10px;
+}
+
+body.modo-short .sesion {
+  padding: 10px 12px;
+  gap: 8px;
+}
+
+body.modo-short .cap2-titulo {
+  font-size: 0.9rem;
+}
+
+body.modo-short .mochila-var {
+  font-size: 0.78rem;
+}
+
+body.modo-short .boton-detener {
+  font-size: 0.74rem;
+  padding: 4px 10px;
+}
+
+body.modo-short .cierre {
+  font-size: 1rem;
+}
 
 /* Narración: ajustá --nar-abajo según plataforma
    14px  → YouTube Shorts (tolerante)
@@ -725,18 +957,51 @@ body.modo-short .panel-tag {
   letter-spacing: 0.18em;
 }
 
-body.modo-short .hud-teclas { display: none; }
+body.modo-short .hud-teclas {
+  display: none;
+}
 
 /* Intro / outro / tarjetas en vertical */
-body.modo-short .intro-titulo { font-size: clamp(2.6rem, 16vw, 4.6rem); }
-body.modo-short .intro-sub { font-size: 0.95rem; max-width: 86vw; }
-body.modo-short .tarjeta-inner { padding: 30px 26px; max-width: 88vw; }
-body.modo-short .tarjeta-titulo { font-size: 1.6rem; }
-body.modo-short .tarjeta-texto { font-size: 1rem; }
-body.modo-short .chips { gap: 8px; }
-body.modo-short .chip { font-size: 0.78rem; padding: 7px 13px; }
-body.modo-short .outro-titulo { font-size: clamp(1.5rem, 7.5vw, 2.2rem); max-width: 88vw; }
-body.modo-short .outro-next { font-size: 0.78rem; max-width: 88vw; }
+body.modo-short .intro-titulo {
+  font-size: clamp(2.6rem, 16vw, 4.6rem);
+}
+
+body.modo-short .intro-sub {
+  font-size: 0.95rem;
+  max-width: 86vw;
+}
+
+body.modo-short .tarjeta-inner {
+  padding: 30px 26px;
+  max-width: 88vw;
+}
+
+body.modo-short .tarjeta-titulo {
+  font-size: 1.6rem;
+}
+
+body.modo-short .tarjeta-texto {
+  font-size: 1rem;
+}
+
+body.modo-short .chips {
+  gap: 8px;
+}
+
+body.modo-short .chip {
+  font-size: 0.78rem;
+  padding: 7px 13px;
+}
+
+body.modo-short .outro-titulo {
+  font-size: clamp(1.5rem, 7.5vw, 2.2rem);
+  max-width: 88vw;
+}
+
+body.modo-short .outro-next {
+  font-size: 0.78rem;
+  max-width: 88vw;
+}
 
 /* Zonas seguras (tecla G): dónde NO poner nada importante */
 #zonas-seguras {
@@ -749,13 +1014,34 @@ body.modo-short .outro-next { font-size: 0.78rem; max-width: 88vw; }
 
 #zonas-seguras .zona {
   position: absolute;
-  background: repeating-linear-gradient(45deg, rgba(224,108,117,.14) 0 10px, rgba(224,108,117,.05) 10px 20px);
+  background: repeating-linear-gradient(45deg, rgba(224, 108, 117, .14) 0 10px, rgba(224, 108, 117, .05) 10px 20px);
   border: 1px dashed rgba(224, 108, 117, 0.55);
 }
 
-#zonas-seguras .z-abajo  { left: 0; right: 0; bottom: 0; height: 15%; }  /* caption TikTok / barra YT */
-#zonas-seguras .z-derecha{ right: 0; top: 30%; bottom: 15%; width: 15%; } /* botones like/comentar */
-#zonas-seguras .z-arriba { left: 0; right: 0; top: 0; height: 6%; }       /* hora / notch */
+#zonas-seguras .z-abajo {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 15%;
+}
+
+/* caption TikTok / barra YT */
+#zonas-seguras .z-derecha {
+  right: 0;
+  top: 30%;
+  bottom: 15%;
+  width: 15%;
+}
+
+/* botones like/comentar */
+#zonas-seguras .z-arriba {
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 6%;
+}
+
+/* hora / notch */
 
 #zonas-seguras .zona-label {
   position: absolute;
@@ -767,4 +1053,57 @@ body.modo-short .outro-next { font-size: 0.78rem; max-width: 88vw; }
   background: rgba(24, 26, 31, 0.8);
   padding: 3px 8px;
   border-radius: 6px;
+}
+
+/* ============================================================
+   V6 — Capítulo problema, quizzes de predicción y recap
+   ============================================================ */
+
+.opciones {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.opcion {
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--texto);
+  background: var(--panel);
+  border: 1.5px solid var(--borde);
+  border-radius: 12px;
+  padding: 12px 30px;
+  min-width: 86px;
+  text-align: center;
+}
+
+.tarjeta-titulo code.inline {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  color: var(--verde);
+}
+
+.recap-item {
+  font-size: 1.08rem;
+  line-height: 1.6;
+  color: var(--texto);
+  text-align: left;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.recap-item:last-child {
+  border-bottom: none;
+}
+
+body.modo-short .opcion {
+  font-size: 1rem;
+  padding: 9px 20px;
+  min-width: 64px;
+}
+
+body.modo-short .recap-item {
+  font-size: 0.9rem;
 }
